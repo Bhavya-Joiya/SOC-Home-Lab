@@ -1,6 +1,6 @@
 # Investigation Hypothesis — Suspicious Windows Authentication Activity
 
-> *The objective of this investigation is not to prove that every failed login is an attack. It is to understand when ordinary authentication failures start looking suspicious, identify the evidence behind that behaviour, and determine whether further investigation is justified.*
+> _The objective of this investigation is not to prove that every failed login is an attack. It is to understand when ordinary authentication failures start looking suspicious, identify the evidence behind that behaviour, and determine whether further investigation is justified._
 
 ---
 
@@ -59,11 +59,11 @@ The investigation will focus on the following objectives:
 
 The investigation will primarily rely on three Windows Security Event IDs.
 
-| Event ID | Event Description | Importance to Investigation |
-|---|---|---|
-| 4625 | An account failed to log on. | Identifies unsuccessful authentication attempts and provides information about the account and available source details. |
-| 4624 | An account was successfully logged on. | Helps determine whether successful authentication occurred after suspicious failed login activity. |
-| 4740 | A user account was locked out. | Provides evidence of account lockout activity that may be associated with repeated failed authentication attempts. |
+| Event ID | Event Description                      | Importance to Investigation                                                                                              |
+| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 4625     | An account failed to log on.           | Identifies unsuccessful authentication attempts and provides information about the account and available source details. |
+| 4624     | An account was successfully logged on. | Helps determine whether successful authentication occurred after suspicious failed login activity.                       |
+| 4740     | A user account was locked out.         | Provides evidence of account lockout activity that may be associated with repeated failed authentication attempts.       |
 
 ### 5.1 Event ID 4625 — Failed Logon
 
@@ -73,16 +73,16 @@ It records unsuccessful authentication attempts and provides information that ca
 
 Important fields to examine:
 
-| Field | Investigation Purpose |
-|---|---|
-| TargetUserName | Identifies the account involved in the failed authentication attempt. |
-| TargetDomainName | Provides the associated domain or account context. |
-| LogonType | Helps identify the type of authentication attempt. |
-| IpAddress | Provides the source IP address when available. |
-| WorkstationName | Identifies the associated workstation when available. |
-| Status | Provides the failure status information. |
-| SubStatus | Provides additional information about the authentication failure. |
-| TimeCreated | Helps establish when the event occurred. |
+| Field            | Investigation Purpose                                                 |
+| ---------------- | --------------------------------------------------------------------- |
+| TargetUserName   | Identifies the account involved in the failed authentication attempt. |
+| TargetDomainName | Provides the associated domain or account context.                    |
+| LogonType        | Helps identify the type of authentication attempt.                    |
+| IpAddress        | Provides the source IP address when available.                        |
+| WorkstationName  | Identifies the associated workstation when available.                 |
+| Status           | Provides the failure status information.                              |
+| SubStatus        | Provides additional information about the authentication failure.     |
+| TimeCreated      | Helps establish when the event occurred.                              |
 
 ### 5.2 Event ID 4624 — Successful Logon
 
@@ -158,14 +158,14 @@ Repeated failed logins do not automatically mean someone is attempting to break 
 
 The following possibilities will be considered during the investigation:
 
-| Possible Explanation | Description | What to Examine |
-|---|---|---|
-| Incorrect Password | A legitimate user repeatedly enters an incorrect password. | Account activity, timing, and authentication patterns. |
-| Outdated Stored Credentials | An application or device continues attempting authentication using an old password. | Repeated attempts from the same workstation or application. |
-| Misconfigured Application | An application or service repeatedly attempts authentication using incorrect credentials. | Source information, LogonType, and recurring patterns. |
-| Scheduled Task or Service | A background process attempts authentication using an expired or incorrect account password. | Service-related activity and associated account information. |
+| Possible Explanation               | Description                                                                                                | What to Examine                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Incorrect Password                 | A legitimate user repeatedly enters an incorrect password.                                                 | Account activity, timing, and authentication patterns.             |
+| Outdated Stored Credentials        | An application or device continues attempting authentication using an old password.                        | Repeated attempts from the same workstation or application.        |
+| Misconfigured Application          | An application or service repeatedly attempts authentication using incorrect credentials.                  | Source information, LogonType, and recurring patterns.             |
+| Scheduled Task or Service          | A background process attempts authentication using an expired or incorrect account password.               | Service-related activity and associated account information.       |
 | Legitimate Administrative Activity | An administrator performs authentication or troubleshooting activities that generate unusual login events. | Account privileges, workstation details, and surrounding activity. |
-| Password Guessing | An individual or automated process attempts different passwords against an account. | Repeated failures, source patterns, frequency, and related events. |
+| Password Guessing                  | An individual or automated process attempts different passwords against an account.                        | Repeated failures, source patterns, frequency, and related events. |
 
 **Investigation principle:** A good analyst should actively look for explanations that contradict the initial suspicion. Otherwise, the investigation becomes an exercise in confirming what was already assumed.
 
@@ -213,15 +213,15 @@ The investigation must be supported by actual evidence collected from the lab en
 
 The following information will be recorded during the practical investigation.
 
-| Evidence | Information to Capture | Purpose |
-|---|---|---|
-| Failed Logon Events | Event ID 4625 and relevant event fields. | Identify unsuccessful authentication attempts. |
-| Successful Logon Events | Event ID 4624 and associated account information. | Examine whether successful access followed repeated failures. |
-| Account Lockout Events | Event ID 4740 and related account information. | Identify account lockout activity. |
-| Source Information | IP address and workstation information, when available. | Understand where the authentication attempts originated. |
-| Event Timeline | Chronological sequence of relevant events. | Reconstruct the observed activity. |
-| Wazuh Alerts | Relevant alerts and associated event details. | Understand how the monitoring platform identifies the activity. |
-| Detection Configuration | Relevant rule configuration and detection conditions. | Understand how the activity is identified. |
+| Evidence                | Information to Capture                                  | Purpose                                                         |
+| ----------------------- | ------------------------------------------------------- | --------------------------------------------------------------- |
+| Failed Logon Events     | Event ID 4625 and relevant event fields.                | Identify unsuccessful authentication attempts.                  |
+| Successful Logon Events | Event ID 4624 and associated account information.       | Examine whether successful access followed repeated failures.   |
+| Account Lockout Events  | Event ID 4740 and related account information.          | Identify account lockout activity.                              |
+| Source Information      | IP address and workstation information, when available. | Understand where the authentication attempts originated.        |
+| Event Timeline          | Chronological sequence of relevant events.              | Reconstruct the observed activity.                              |
+| Wazuh Alerts            | Relevant alerts and associated event details.           | Understand how the monitoring platform identifies the activity. |
+| Detection Configuration | Relevant rule configuration and detection conditions.   | Understand how the activity is identified.                      |
 
 Evidence will be collected through Wazuh and, where necessary, verified against the original Windows Event Logs.
 
