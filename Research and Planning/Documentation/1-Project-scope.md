@@ -37,22 +37,24 @@ The project is designed around the following objectives:
 
 The following tools and technologies are planned for the initial implementation of the lab.
 
-| Component | Technology | Purpose |
-|---|---|---|
-| Virtualisation | Oracle VirtualBox | Creating and managing virtual machines. |
-| SOC / SIEM Platform | Wazuh | Centralised security monitoring, event analysis, and alert generation. |
-| Central Monitoring Server | Ubuntu Server | Hosting the Wazuh server-side components. |
-| Monitored Endpoint | Windows | Generating endpoint and authentication-related security events. |
-| Endpoint Monitoring | Wazuh Agent | Collecting and forwarding security events from the Windows endpoint. |
-| Log Source | Windows Event Logs | Providing authentication and system activity records. |
-| Documentation | Markdown | Recording research, configurations, investigations, and findings. |
-| Version Control | Git and GitHub | Maintaining project history and publishing the project documentation. |
+| Component                 | Technology         | Purpose                                                                |
+| ------------------------- | ------------------ | ---------------------------------------------------------------------- |
+| Virtualisation            | Oracle VirtualBox  | Creating and managing virtual machines.                                |
+| SOC / SIEM Platform       | Wazuh              | Centralised security monitoring, event analysis, and alert generation. |
+| Central Monitoring Server | Ubuntu Server      | Hosting the Wazuh server-side components.                              |
+| Monitored Endpoint        | Windows            | Generating endpoint and authentication-related security events.        |
+| Endpoint Monitoring       | Wazuh Agent        | Collecting and forwarding security events from the Windows endpoint.   |
+| Log Source                | Windows Event Logs | Providing authentication and system activity records.                  |
+| Documentation             | Markdown           | Recording research, configurations, investigations, and findings.      |
+| Version Control           | Git and GitHub     | Maintaining project history and publishing the project documentation.  |
 
 The final deployment configuration may be adjusted depending on available system resources and compatibility requirements.
 
 ## 5. Lab Architecture and Environment
 
 The initial lab will consist of two primary virtual machines operating within a controlled virtual network.
+
+![alt text](../Evidence/Lab-Architecture.png)
 
 ### 5.1 Ubuntu Server — Central Monitoring System
 
@@ -70,11 +72,11 @@ The Wazuh Agent will be installed on this machine to collect relevant security e
 
 Particular attention will be given to Windows authentication events, including:
 
-| Event ID | Description | Investigation Relevance |
-|---|---|---|
-| 4625 | An account failed to log on. | Identifying repeated failed authentication attempts. |
-| 4624 | An account was successfully logged on. | Checking whether successful authentication followed suspicious failures. |
-| 4740 | A user account was locked out. | Identifying possible account lockout activity following repeated failures. |
+| Event ID | Description                            | Investigation Relevance                                                    |
+| -------- | -------------------------------------- | -------------------------------------------------------------------------- |
+| 4625     | An account failed to log on.           | Identifying repeated failed authentication attempts.                       |
+| 4624     | An account was successfully logged on. | Checking whether successful authentication followed suspicious failures.   |
+| 4740     | A user account was locked out.         | Identifying possible account lockout activity following repeated failures. |
 
 These events will form the foundation of the initial investigation.
 
@@ -167,16 +169,16 @@ The final classification will be based on the available evidence and may be reco
 
 By the end of the project, the repository should contain the following deliverables:
 
-| Deliverable | Expected Outcome |
-|---|---|
-| Lab Architecture | A documented representation of the virtual lab and its components. |
-| Wazuh Deployment | A functioning central monitoring environment. |
-| Windows Agent Integration | A monitored Windows endpoint successfully communicating with Wazuh. |
-| Log Collection | Relevant Windows Security Events available within Wazuh. |
-| Detection Logic | Detection rules or configurations for identifying suspicious authentication behaviour. |
-| Investigation Evidence | Screenshots and supporting evidence from actual monitoring and investigation activities. |
-| Investigation Documentation | A structured record of the investigation process, observations, and analysis. |
-| Incident Report | A final report describing the observed activity, evidence, assessment, and recommended actions. |
+| Deliverable                 | Expected Outcome                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------- |
+| Lab Architecture            | A documented representation of the virtual lab and its components.                              |
+| Wazuh Deployment            | A functioning central monitoring environment.                                                   |
+| Windows Agent Integration   | A monitored Windows endpoint successfully communicating with Wazuh.                             |
+| Log Collection              | Relevant Windows Security Events available within Wazuh.                                        |
+| Detection Logic             | Detection rules or configurations for identifying suspicious authentication behaviour.          |
+| Investigation Evidence      | Screenshots and supporting evidence from actual monitoring and investigation activities.        |
+| Investigation Documentation | A structured record of the investigation process, observations, and analysis.                   |
+| Incident Report             | A final report describing the observed activity, evidence, assessment, and recommended actions. |
 
 ## 9. Resource Constraints and Limitations
 
@@ -207,4 +209,3 @@ The project will follow these principles:
 - Lab credentials and sensitive information will not be published in the public repository.
 - Screenshots and investigation evidence will be reviewed to ensure they do not expose unnecessary personal or sensitive information.
 - Any simulated suspicious activity will be clearly distinguished from real-world security incidents.
-

@@ -36,7 +36,7 @@ Repeated failed authentication attempts against a particular Windows user accoun
 
 If these attempts originate from a common IP address or workstation, occur at an unusual frequency, or are followed by a successful authentication event, the activity may represent a potential attempt to gain unauthorised access.
 
-By analysing and correlating Windows Security Event IDs 4625, 4624, and 4740, it should be possible to establish a clearer picture of the authentication activity and assess whether it requires further investigation.
+By analysing and correlating Windows Security Event IDs 4625, 4624, and 4640, it should be possible to establish a clearer picture of the authentication activity and assess whether it requires further investigation.
 
 However, the observed behaviour may also have legitimate explanations, such as incorrect passwords, outdated stored credentials, or misconfigured applications. These possibilities must be considered before reaching a conclusion.
 
@@ -55,53 +55,6 @@ The investigation will focus on the following objectives:
 9. Evaluate legitimate explanations for the observed behaviour.
 10. Determine whether the activity should be classified as suspicious, likely benign, or inconclusive.
 
-## 5. Relevant Windows Security Event IDs
-
-The investigation will primarily rely on three Windows Security Event IDs.
-
-| Event ID | Event Description                      | Importance to Investigation                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 4625     | An account failed to log on.           | Identifies unsuccessful authentication attempts and provides information about the account and available source details. |
-| 4624     | An account was successfully logged on. | Helps determine whether successful authentication occurred after suspicious failed login activity.                       |
-| 4740     | A user account was locked out.         | Provides evidence of account lockout activity that may be associated with repeated failed authentication attempts.       |
-
-### 5.1 Event ID 4625 — Failed Logon
-
-This is the primary event of interest in the investigation.
-
-It records unsuccessful authentication attempts and provides information that can help identify the account being targeted and the circumstances surrounding the failure.
-
-Important fields to examine:
-
-| Field            | Investigation Purpose                                                 |
-| ---------------- | --------------------------------------------------------------------- |
-| TargetUserName   | Identifies the account involved in the failed authentication attempt. |
-| TargetDomainName | Provides the associated domain or account context.                    |
-| LogonType        | Helps identify the type of authentication attempt.                    |
-| IpAddress        | Provides the source IP address when available.                        |
-| WorkstationName  | Identifies the associated workstation when available.                 |
-| Status           | Provides the failure status information.                              |
-| SubStatus        | Provides additional information about the authentication failure.     |
-| TimeCreated      | Helps establish when the event occurred.                              |
-
-### 5.2 Event ID 4624 — Successful Logon
-
-This event records a successful logon.
-
-It will be examined to determine whether a successful authentication event occurred after a series of failed attempts involving the same account.
-
-The presence of a successful login following repeated failures may deserve additional attention, but it does not independently establish that an account was compromised.
-
-The account, logon type, source information, and surrounding activity must also be considered.
-
-### 5.3 Event ID 4740 — Account Lockout
-
-This event records an account lockout.
-
-It may provide additional evidence when investigating repeated failed authentication attempts, particularly when the account lockout policy is configured to lock accounts after a certain number of unsuccessful attempts.
-
-The investigation will examine whether account lockouts occurred in connection with the observed failed login activity.
-
 ## 6. Expected Indicators of Suspicious Activity
 
 The following behaviours will be considered potential indicators during the investigation.
@@ -110,35 +63,35 @@ These are investigative signals, not automatic proof of an attack.
 
 ### 6.1 Repeated Failed Authentication Attempts
 
-A high frequency of Event ID 4625 entries associated with the same user account may indicate password-guessing activity.
+A high frequency of Event ID 4525 entries associated with the same user account may indicate password-guessing activity.
 
 The number of failures and the period over which they occur will be examined.
 
-### 6.2 Repeated Attempts from a Common Source
+### 5.2 Repeated Attempts from a Common Source
 
 Multiple failed login attempts originating from the same IP address or workstation may suggest that a particular source is repeatedly attempting to authenticate.
 
 However, the source may also be a legitimate device, application, or service using outdated credentials.
 
-### 6.3 Attempts Against Multiple Accounts
+### 5.3 Attempts Against Multiple Accounts
 
 Repeated authentication failures involving several different user accounts may indicate a password-spraying attempt.
 
 This behaviour will be considered particularly relevant if the attempts share a common source or follow a similar pattern.
 
-### 6.4 Successful Authentication Following Failed Attempts
+### 5.4 Successful Authentication Following Failed Attempts
 
 A successful Event ID 4624 occurring after multiple failed Event ID 4625 entries involving the same account may warrant further investigation.
 
 The analyst will examine whether the successful login originated from an expected source and whether its LogonType and surrounding context are consistent with normal behaviour.
 
-### 6.5 Account Lockout Activity
+### 5.5 Account Lockout Activity
 
 An Event ID 4740 occurring after repeated failed authentication attempts may indicate that the account lockout threshold has been reached.
 
 The associated account and available source information will be examined to understand the activity.
 
-### 6.6 Unusual Authentication Context
+### 5.6 Unusual Authentication Context
 
 Authentication activity may deserve additional attention when it involves:
 
@@ -150,7 +103,7 @@ Authentication activity may deserve additional attention when it involves:
 
 These indicators will be assessed in combination rather than individually.
 
-## 7. Alternative Explanations and False Positive Possibilities
+## 6. Alternative Explanations and False Positive Possibilities
 
 One important part of a security investigation is considering whether the observed activity could have a legitimate explanation.
 
@@ -169,45 +122,45 @@ The following possibilities will be considered during the investigation:
 
 **Investigation principle:** A good analyst should actively look for explanations that contradict the initial suspicion. Otherwise, the investigation becomes an exercise in confirming what was already assumed.
 
-## 8. Investigation Questions
+## 7. Investigation Questions
 
 The following questions will guide the practical investigation.
 
-### 8.1 Account Identification
+### 7.1 Account Identification
 
 - Which Windows user account experienced the failed authentication attempts?
 - Were the attempts concentrated against a single account or distributed across multiple accounts?
 - Was the affected account a standard user account or a privileged account?
 
-### 8.2 Source Identification
+### 7.2 Source Identification
 
 - What source IP address was associated with the failed attempts, if available?
 - Did the attempts originate from the same workstation?
 - Were there multiple source addresses involved?
 - Is the source expected within the lab environment?
 
-### 8.3 Authentication Behaviour
+### 7.3 Authentication Behaviour
 
 - How many failed authentication attempts were recorded?
 - Over what period did these attempts occur?
 - What LogonType was associated with the events?
 - Were the failures associated with similar status and substatus values?
 
-### 8.4 Event Correlation
+### 7.4 Event Correlation
 
 - Were there any successful logons after the repeated failures?
 - Did the activity result in an account lockout?
 - Were there other related authentication events?
 - Can the events be arranged into a meaningful chronological sequence?
 
-### 8.5 Final Assessment
+### 7.5 Final Assessment
 
 - Does the activity resemble a known password-guessing pattern?
 - Could it be explained by legitimate user or application behaviour?
 - Is the available evidence sufficient to support a suspicious classification?
 - Does the activity require escalation or further investigation?
 
-## 9. Evidence Collection Requirements
+## 8. Evidence Collection Requirements
 
 The investigation must be supported by actual evidence collected from the lab environment.
 
@@ -229,7 +182,7 @@ Screenshots will be included in the project's Evidence directory to support impo
 
 Sensitive information, including credentials and unnecessary personal details, will not be included in the public repository.
 
-## 10. Investigation Methodology
+## 9. Investigation Methodology
 
 The investigation will follow a structured workflow to ensure that the findings are based on evidence rather than assumptions.
 
@@ -273,11 +226,11 @@ Evaluate the available evidence and determine whether the activity appears suspi
 
 Record the investigation timeline, relevant evidence, observations, reasoning, and final assessment.
 
-## 11. Expected Investigation Outcomes
+## 10. Expected Investigation Outcomes
 
 The investigation may result in one of the following classifications.
 
-### 11.1 Suspicious Activity
+### 10.1 Suspicious Activity
 
 The activity may be classified as suspicious when multiple indicators collectively suggest potentially malicious authentication behaviour.
 
@@ -291,7 +244,7 @@ For example:
 
 This classification indicates that the activity warrants further investigation or escalation. It does not necessarily establish a confirmed compromise.
 
-### 11.2 Likely Benign Activity
+### 10.2 Likely Benign Activity
 
 The activity may be classified as likely benign when there is a reasonable explanation supported by the available evidence.
 
@@ -304,6 +257,6 @@ For example:
 
 The reasoning behind the classification must still be documented.
 
-### 11.3 Inconclusive Activity
+### 10.3 Inconclusive Activity
 
 The activity may be classified as inconclusive when the available logs
